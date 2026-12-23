@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Grid</title>
+<meta name="description" content="A 3D cybersecurity screensaver. Lights race along the tracks of a circuit city, and a click can stop them.">
+<meta name="theme-color" content="#03060d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+html,body{margin:0;height:100%;background:#03060d;overflow:hidden;overscroll-behavior:none}
+body{color:#dbe8f7;font:400 15px/1.45 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.hide-cursor #view{cursor:none}
+#hud{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;
+ padding:56px max(24px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+ background:linear-gradient(transparent,rgba(2,4,10,.82));opacity:0;transition:opacity .7s;pointer-events:none}
+.awake #hud{opacity:1}
+#hud p{margin:0;max-width:44ch;text-wrap:balance}
+#hud .score{color:#9fb6d0;font-variant-numeric:tabular-nums}
+#hud b{font-weight:600;color:#fff}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;background:rgba(20,38,66,.72);border:0;border-radius:3px;padding:10px 14px;min-height:44px;cursor:pointer}
+.awake button{pointer-events:auto}
+button:hover{background:#24456f}
+button:focus-visible{outline:2px solid #bfe4ff;outline-offset:2px}
+#say{position:fixed;left:50%;top:max(28px,env(safe-area-inset-top));transform:translateX(-50%);opacity:0;transition:opacity .3s;pointer-events:none}
+#say.on{opacity:1}
+#fail{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center}
+#fail[hidden],button[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A 3D circuit city with coloured lights racing along its tracks"></canvas>
+<div id="hud">
+  <div>
+    <p>Click just ahead of a light to stop it. Red ones break into vaults.</p>
+    <p class="score">You stopped <b id="stopped">0</b>. Vaults breached <b id="breaches">0</b>.</p>
+  </div>
+  <div class="buttons">
+    <button id="full" type="button">Full screen</button>
+    <button id="camera" type="button">Change view</button>
+    <button id="sound" type="button">Turn sound on</button>
+  </div>
+</div>
+<div id="say" role="status"></div>
+<div id="fail" hidden>This screensaver needs WebGL 2. Turn on hardware acceleration in your browser settings, then reload.</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
