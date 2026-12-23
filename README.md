@@ -2,6 +2,8 @@
 
 A 3D cybersecurity screensaver that runs full screen in a web browser. Red, blue and yellow lights race along the tracks of a circuit city, each with a fading tail. Click to stop one before it reaches a vault.
 
+[Play Here](https://github.com/swiftsolves-msft/cyber-grid-screensaver)
+
 ![The circuit city, with coloured light trails heading for domed vaults](docs/city.jpg)
 
 ![A white-blue blast breaking a yellow trail](docs/blast.jpg)
